@@ -5,6 +5,6 @@ export default defineConfig({
   site: 'https://www.ryanfloridarealtor.com',
   trailingSlash: 'ignore',
   integrations: [
-    sitemap({ filter: (page) => !page.includes('/thank-you') }),
+    sitemap({ filter: (page) => !page.includes('/thank-you') && !page.includes('/404') }),
   ],
 });

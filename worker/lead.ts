@@ -1,10 +1,11 @@
-// Cloudflare Pages Function: POST /api/lead
+// POST /api/lead
 // 1) validate  2) save to D1 (always first)  3) send to Follow Up Boss in the background.
-// If FUB fails, the lead stays in D1 as 'failed' and the retry worker resends it.
-import { sendToFub, recordResult, type LeadRow, type FubEnv } from '../../shared/fub';
+// If FUB fails, the lead stays in D1 as 'failed' and the scheduled retry resends it.
+import { sendToFub, recordResult, type LeadRow, type FubEnv } from '../shared/fub';
 
-interface Env extends FubEnv {
+export interface Env extends FubEnv {
   DB: D1Database;
+  ASSETS: Fetcher;
   TURNSTILE_SECRET_KEY?: string;
 }
 
@@ -33,8 +34,7 @@ async function verifyTurnstile(secret: string, token: string | null, ip: string 
   return !!data.success;
 }
 
-export const onRequestPost: PagesFunction<Env> = async (context) => {
-  const { request, env } = context;
+export async function handleLead(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
   let form: FormData;
   try {
     form = await request.formData();
@@ -101,7 +101,7 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
   }
 
   // Saved. Send to FUB without making the visitor wait.
-  context.waitUntil(
+  ctx.waitUntil(
     sendToFub(env, lead).then((r) => {
       if (!r.ok) console.error('FUB send failed', lead.id, r.status, r.error);
       return recordResult(env.DB, lead.id, r);
@@ -110,7 +110,4 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
 
   const redirect = formType === 'guide' && fields.guide ? `/thank-you/?guide=${encodeURIComponent(fields.guide)}` : '/thank-you/';
   return reply(request, 200, { ok: true, redirect });
-};
-
-export const onRequest: PagesFunction = async () =>
-  new Response('Method not allowed', { status: 405, headers: { Allow: 'POST' } });
+}

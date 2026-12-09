@@ -1,1 +1,1 @@
-{ "extends": "astro/tsconfigs/strict", "include": ["src", "functions", "shared", "retry-worker/src"], "exclude": ["dist"] }
+{ "extends": "astro/tsconfigs/strict", "include": ["src", "worker", "shared"], "exclude": ["dist"] }

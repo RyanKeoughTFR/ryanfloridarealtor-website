@@ -1,10 +1,11 @@
-import { sendToFub, recordResult, type LeadRow, type FubEnv } from '../../shared/fub';
+import { sendToFub, recordResult, type LeadRow } from '../shared/fub';
+import type { Env } from './lead';
 
-interface Env extends FubEnv { DB: D1Database }
 const MAX_ATTEMPTS = 50; // roughly 12 hours of retries at 15-minute intervals
 
-export default {
-  async scheduled(_event: ScheduledController, env: Env, ctx: ExecutionContext) {
+// Every 15 minutes: resend any lead that did not reach Follow Up Boss.
+export async function retryLeads(env: Env) {
+  {
     const { results } = await env.DB.prepare(
       `SELECT * FROM leads
        WHERE fub_status != 'sent' AND fub_attempts < ?1
@@ -16,5 +17,5 @@ export default {
       await recordResult(env.DB, lead.id, r);
       if (!r.ok) console.error('Retry failed', lead.id, r.status, r.error);
     }
-  },
-} satisfies ExportedHandler<Env>;
+  }
+}
