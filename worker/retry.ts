@@ -1,10 +1,12 @@
 import { sendToFub, recordResult, type LeadRow } from '../shared/fub';
 import type { Env } from './lead';
+import { ensureSchema } from '../shared/schema';
 
 const MAX_ATTEMPTS = 50; // roughly 12 hours of retries at 15-minute intervals
 
 // Every 15 minutes: resend any lead that did not reach Follow Up Boss.
 export async function retryLeads(env: Env) {
+  await ensureSchema(env.DB);
   {
     const { results } = await env.DB.prepare(
       `SELECT * FROM leads

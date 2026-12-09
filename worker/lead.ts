@@ -2,6 +2,7 @@
 // 1) validate  2) save to D1 (always first)  3) send to Follow Up Boss in the background.
 // If FUB fails, the lead stays in D1 as 'failed' and the scheduled retry resends it.
 import { sendToFub, recordResult, type LeadRow, type FubEnv } from '../shared/fub';
+import { ensureSchema } from '../shared/schema';
 
 export interface Env extends FubEnv {
   DB: D1Database;
@@ -80,8 +81,8 @@ export async function handleLead(request: Request, env: Env, ctx: ExecutionConte
     fields: JSON.stringify(fields),
   };
 
-  try {
-    await env.DB.prepare(
+  const save = () =>
+    env.DB.prepare(
       `INSERT INTO leads (id, created_at, form_type, first_name, last_name, email, phone, consent, page_url, fields, user_agent, ip_country)
        VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12)`,
     )
@@ -92,6 +93,14 @@ export async function handleLead(request: Request, env: Env, ctx: ExecutionConte
         (request as Request & { cf?: { country?: string } }).cf?.country ?? null,
       )
       .run();
+  try {
+    try {
+      await save();
+    } catch (err) {
+      if (!String(err).includes('no such table')) throw err;
+      await ensureSchema(env.DB);
+      await save();
+    }
   } catch (err) {
     console.error('D1 insert failed', err);
     return reply(request, 500, {
