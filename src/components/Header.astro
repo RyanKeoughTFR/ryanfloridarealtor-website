@@ -1,0 +1,72 @@
+---
+import { agent, brokerage } from '../data/site';
+const nav = [
+  { href: '/sell/', label: 'Sell' },
+  { href: '/buy/', label: 'Buy' },
+  { href: '/areas/', label: 'Areas' },
+  { href: '/guides/', label: 'Guides' },
+  { href: '/reviews/', label: 'Reviews' },
+  { href: '/about/', label: 'About' },
+];
+const path = Astro.url.pathname;
+---
+<header class="site-header">
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <span>{brokerage.licensedName}</span>
+      <span>
+        <a href={`tel:+1${agent.phone.replace(/\D/g, '')}`}>{agent.phone}</a>
+        <span class="brokerage-inline"> · {agent.name}, {brokerage.licensedName}</span>
+      </span>
+    </div>
+  </div>
+  <div class="container bar">
+    <a href="/" class="brand" aria-label={`${agent.name}, ${brokerage.licensedName}, home`}>
+      <span class="brand-name">{agent.name}</span>
+      <span class="brand-sub">{agent.title} · {brokerage.licensedName}</span>
+    </a>
+    <details class="menu">
+      <summary aria-label="Menu">Menu</summary>
+      <nav aria-label="Main">
+        <ul>
+          {nav.map((n) => (
+            <li><a href={n.href} aria-current={path.startsWith(n.href) ? 'page' : undefined}>{n.label}</a></li>
+          ))}
+          <li><a class="btn" href="/contact/">Contact</a></li>
+        </ul>
+      </nav>
+    </details>
+  </div>
+</header>
+<style>
+  .site-header { position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,.97); border-bottom: 1px solid var(--gray); }
+  .topbar { background: #111; color: #ddd; font-size: .8rem; letter-spacing: .05em; }
+  .topbar a { color: #fff; text-decoration: none; }
+  .topbar-inner { display: flex; justify-content: space-between; gap: 1rem; padding: .4rem 1.25rem; }
+  .brokerage-inline { display: none; }
+  .bar { display: flex; align-items: center; justify-content: space-between; padding-top: .9rem; padding-bottom: .9rem; }
+  .brand { text-decoration: none; color: var(--ink-strong); display: flex; flex-direction: column; }
+  .brand-name { font-size: 1.45rem; letter-spacing: .14em; text-transform: uppercase; font-weight: 300; }
+  .brand-sub { font-size: .72rem; letter-spacing: .16em; text-transform: uppercase; color: var(--pink-dark); font-weight: 700; }
+  .menu summary { list-style: none; cursor: pointer; text-transform: uppercase; letter-spacing: .15em; font-size: .8rem; font-weight: 700; padding: .5rem; }
+  .menu summary::-webkit-details-marker { display: none; }
+  .menu ul { list-style: none; margin: 0; padding: 0; }
+  .menu nav { position: absolute; right: 0; left: 0; top: 100%; background: #fff; padding: 1rem 1.25rem 1.5rem; border-bottom: 1px solid var(--gray); }
+  .menu li { padding: .4rem 0; }
+  .menu a:not(.btn) { color: var(--ink-strong); text-decoration: none; text-transform: uppercase; letter-spacing: .14em; font-size: .82rem; font-weight: 600; }
+  .menu a[aria-current='page'] { color: var(--pink-dark); }
+  @media (min-width: 900px) {
+    .menu summary { display: none; }
+    .menu nav { position: static; padding: 0; border: 0; display: block; }
+    .menu ul { display: flex; align-items: center; gap: 1.6rem; }
+    .menu li { padding: 0; }
+    .brokerage-inline { display: inline; }
+  }
+</style>
+<script>
+  // Desktop: keep the nav open; the <details> element only collapses it on small screens.
+  const d = document.querySelector('.menu') as HTMLDetailsElement | null;
+  const mq = window.matchMedia('(min-width: 900px)');
+  const sync = () => { if (d) d.open = mq.matches || d.open; };
+  sync(); mq.addEventListener('change', sync);
+</script>

@@ -1,0 +1,26 @@
+---
+import Base from '../layouts/Base.astro';
+import BrokerageContact from '../components/BrokerageContact.astro';
+import { brokerage } from '../data/site';
+---
+<Base title="Privacy Policy" description="How Ryan Keough, True Floridian Realty, collects and uses information submitted through this website.">
+  <section class="section">
+    <div class="container prose">
+      <h1>Privacy Policy</h1>
+      <p class="small muted">Last updated: December 2026. Draft pending review.</p>
+      <h2>What we collect</h2>
+      <p>When you submit a form, we collect what you enter, such as your name, email, phone number, property address and message, plus the page you submitted it from and basic technical information used to prevent spam.</p>
+      <h2>How we use it</h2>
+      <p>We use your information to respond to you and to provide real estate services. It is stored in our secure database and in our customer relationship management system, Follow Up Boss.</p>
+      <h2>Texts and calls</h2>
+      <p>We call or text you only if you check the consent box or contact us first. You can opt out at any time by replying STOP to a text or by asking us.</p>
+      <h2>Sharing</h2>
+      <p>We do not sell your personal information. We share it only with service providers who help us run this website and our business, or when required by law.</p>
+      <h2>Your choices</h2>
+      <p>To see, correct or delete your information, contact us using the details below.</p>
+      <h2>Contact</h2>
+      <BrokerageContact />
+      <p class="small muted">This website is operated by Ryan Keough, a licensed real estate broker associate with {brokerage.licensedName}.</p>
+    </div>
+  </section>
+</Base>

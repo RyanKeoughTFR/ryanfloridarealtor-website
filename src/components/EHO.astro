@@ -1,0 +1,10 @@
+---
+interface Props { size?: number }
+const { size = 44 } = Astro.props;
+---
+<svg role="img" aria-labelledby="eho-title" width={size} height={size} viewBox="0 0 64 64" fill="currentColor">
+  <title id="eho-title">Equal Housing Opportunity</title>
+  <path d="M32 4 2 26h8v32h44V26h8L32 4Zm14 46H18V28l14-10 14 10v22Z" />
+  <rect x="22" y="32" width="20" height="5" />
+  <rect x="22" y="41" width="20" height="5" />
+</svg>

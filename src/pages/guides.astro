@@ -1,0 +1,26 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import LeadForm from '../components/LeadForm.astro';
+---
+<Base
+  title="Free Guides for South Florida Homeowners"
+  description="Free guides from Ryan Keough of True Floridian Realty: renovations that can hurt value and smarter alternatives, and Florida's Amendment 3 homestead exemption change."
+>
+  <Hero short eyebrow="Free guides" title="Let's talk before you spend." />
+  <section class="section gray">
+    <div class="container grid grid-2">
+      <div>
+        <h2>Not Every Renovation Adds Value</h2>
+        <p>Ten renovations that can hurt your home's value, and smarter alternatives, from a designer who has flipped and staged homes.</p>
+        <LeadForm type="guide" guide="renovations" heading="Get the Renovations Guide" submitLabel="Send me the guide" />
+      </div>
+      <div>
+        <h2>Amendment 3 Homeowner Guide</h2>
+        <p>A plain-language explainer on the voter-approved homestead exemption change for Florida homeowners, starting with 2027 tax bills.</p>
+        <LeadForm type="guide" guide="amendment-3" heading="Get the Amendment 3 Guide" submitLabel="Send me the guide" />
+        <p class="small muted" style="margin-top:1rem">General information, not legal or tax advice. Confirm your situation with your county property appraiser or a tax professional.</p>
+      </div>
+    </div>
+  </section>
+</Base>

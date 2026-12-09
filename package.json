@@ -1,0 +1,19 @@
+{
+  "name": "ryan-keough-website",
+  "type": "module",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "wrangler pages dev ./dist",
+    "check:compliance": "node scripts/check-compliance.mjs"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.7",
+    "astro": "^7.4.14"
+  },
+  "devDependencies": {
+    "wrangler": "^4.172.1"
+  }
+}

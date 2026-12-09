@@ -1,0 +1,26 @@
+---
+import Base from '../../layouts/Base.astro';
+import Hero from '../../components/Hero.astro';
+import { areas } from '../../data/areas';
+import { site } from '../../data/site';
+---
+<Base title="Areas Served" description={`Ryan Keough serves home sellers and buyers across ${site.serviceArea}. Explore city guides to housing, parks and local resources.`}>
+  <Hero short eyebrow="Areas served" title="Broward, Palm Beach and parts of Miami-Dade." />
+  <section class="section">
+    <div class="container grid grid-3">
+      {areas.map((a) => (
+        <a class="card area" href={`/areas/${a.slug}/`}>
+          <span class="small muted">{a.county}</span>
+          <h3>{a.name}</h3>
+          <p>{a.housing}</p>
+          <span class="more">Explore {a.name} →</span>
+        </a>
+      ))}
+    </div>
+    <p class="container" style="margin-top:2rem">Don't see your city? I work anywhere in Broward and Palm Beach counties. <a href="/contact/">Ask me about your area.</a></p>
+  </section>
+</Base>
+<style>
+  .area { text-decoration: none; color: var(--ink); background: var(--gray); }
+  .more { color: var(--pink-dark); font-weight: 700; font-size: .85rem; letter-spacing: .08em; text-transform: uppercase; }
+</style>

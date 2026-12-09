@@ -1,0 +1,23 @@
+---
+// Rule 61J2-10.025(3): brokerage name adjacent to every point of contact on a website.
+import { agent, brokerage } from '../data/site';
+interface Props { compact?: boolean }
+const { compact = false } = Astro.props;
+const { office } = brokerage;
+---
+<address class:list={['bc', { compact }]}>
+  <strong>{agent.name}, {agent.title}</strong><br />
+  <span class="brokerage">{brokerage.licensedName}</span><br />
+  Cell: <a href={`tel:+1${agent.phone.replace(/\D/g, '')}`}>{agent.phone}</a><br />
+  Email: <a href={`mailto:${agent.email}`}>{agent.email}</a>
+  {!compact && (
+    <>
+      <br />{brokerage.licensedName} office: {office.street}, {office.city}, {office.region} {office.postalCode}
+      <br />Office: <a href={`tel:+1${brokerage.phone.replace(/\D/g, '')}`}>{brokerage.phone}</a>
+    </>
+  )}
+</address>
+<style>
+  .bc { font-style: normal; line-height: 1.7; }
+  .brokerage { font-weight: 700; }
+</style>

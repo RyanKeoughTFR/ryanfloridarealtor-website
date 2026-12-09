@@ -1,0 +1,30 @@
+---
+import Base from '../layouts/Base.astro';
+import BrokerageContact from '../components/BrokerageContact.astro';
+const guides: Record<string, { title: string; href: string }> = {
+  // TODO(Ryan): confirm guide PDF locations. These point at your current guide site.
+  renovations: { title: 'Not Every Renovation Adds Value', href: 'https://guide.ryanfloridarealtor.com/' },
+  'amendment-3': { title: 'Amendment 3 Homeowner Guide', href: 'https://guide.ryanfloridarealtor.com/' },
+};
+---
+<Base title="Thank You" description="Thanks for reaching out to Ryan Keough." noindex>
+  <section class="section">
+    <div class="container prose">
+      <p class="eyebrow">Thank you</p>
+      <h1>Got it. I'll be in touch soon.</h1>
+      <div id="guide-link" hidden>
+        <p>Here's your guide: <a id="guide-a" href="#" class="btn">Open the guide</a></p>
+      </div>
+      <p>If it's time-sensitive, call or text me directly.</p>
+      <BrokerageContact />
+    </div>
+  </section>
+  <script is:inline define:vars={{ guides }}>
+    const g = new URLSearchParams(location.search).get('guide');
+    if (g && guides[g]) {
+      document.getElementById('guide-link').hidden = false;
+      const a = document.getElementById('guide-a');
+      a.href = guides[g].href; a.textContent = 'Open ' + guides[g].title;
+    }
+  </script>
+</Base>

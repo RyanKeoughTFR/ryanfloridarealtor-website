@@ -1,0 +1,12 @@
+# Scheduled worker: every 15 minutes, resend any lead that did not reach Follow Up Boss.
+name = "website-lead-retry"
+main = "src/index.ts"
+compatibility_date = "2026-12-01"
+
+[triggers]
+crons = ["*/15 * * * *"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "website-leads"
+database_id = "REPLACE_WITH_D1_DATABASE_ID"

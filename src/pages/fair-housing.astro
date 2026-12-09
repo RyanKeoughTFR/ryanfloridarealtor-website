@@ -1,0 +1,25 @@
+---
+import Base from '../layouts/Base.astro';
+import EHO from '../components/EHO.astro';
+import BrokerageContact from '../components/BrokerageContact.astro';
+import { fairHousingStatement, brokerage } from '../data/site';
+---
+<Base title="Fair Housing Statement" description="Ryan Keough and True Floridian Realty support equal housing opportunity and comply with federal, Florida and local fair housing laws.">
+  <section class="section">
+    <div class="container prose">
+      <EHO size={64} />
+      <h1>Fair Housing</h1>
+      <p>{fairHousingStatement}</p>
+      <p>Ryan Keough and {brokerage.licensedName} comply with the federal Fair Housing Act, the Florida Fair Housing Act and the fair housing and human rights ordinances of the counties and cities we serve, which may protect additional characteristics.</p>
+      <p>Descriptions on this website focus on properties, amenities and places, not on the people who live there.</p>
+      <h2>Resources</h2>
+      <ul>
+        <li><a href="https://www.hud.gov/program_offices/fair_housing_equal_opp" rel="noopener" target="_blank">U.S. Department of Housing and Urban Development, Fair Housing</a></li>
+        <li><a href="https://fchr.myflorida.com/" rel="noopener" target="_blank">Florida Commission on Human Relations</a></li>
+        <li><a href="https://www.broward.org/humanrights" rel="noopener" target="_blank">Broward County Human Rights Section</a></li>
+        <li><a href="https://discover.pbc.gov/equalopportunity/pages/default.aspx" rel="noopener" target="_blank">Palm Beach County Office of Equal Opportunity</a></li>
+      </ul>
+      <BrokerageContact compact />
+    </div>
+  </section>
+</Base>

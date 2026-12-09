@@ -1,0 +1,10 @@
+# Cloudflare Pages project config. database_id is filled in after the D1 database is created.
+name = "ryan-keough-website"
+pages_build_output_dir = "./dist"
+compatibility_date = "2026-12-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "website-leads"
+database_id = "REPLACE_WITH_D1_DATABASE_ID"
+migrations_dir = "migrations"

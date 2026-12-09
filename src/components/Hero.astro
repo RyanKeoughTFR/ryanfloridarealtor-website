@@ -1,0 +1,20 @@
+---
+// TODO(Ryan): replace the gradient with a real photo at /public/images/hero.jpg (yours, licensed).
+interface Props { eyebrow?: string; title: string; image?: string; short?: boolean }
+const { eyebrow, title, image, short = false } = Astro.props;
+---
+<section class:list={['hero', { short }]} style={image ? `--hero-img:url(${image})` : undefined}>
+  <div class="container hero-inner">
+    {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+    <h1>{title}</h1>
+    <slot />
+  </div>
+</section>
+<style>
+  .hero { position: relative; color: #fff; background: linear-gradient(120deg, rgba(10,10,10,.82), rgba(10,10,10,.45)), var(--hero-img, linear-gradient(135deg, #2b2b2b 0%, #4a3a43 55%, #ed0677 140%)); background-size: cover; background-position: center; min-height: min(78vh, 760px); display: flex; align-items: center; }
+  .hero.short { min-height: 44vh; }
+  .hero h1 { color: #fff; max-width: 15em; }
+  .hero .eyebrow { color: #ff7ab8; }
+  .hero-inner { width: 100%; padding-top: 5rem; padding-bottom: 5rem; }
+  .hero :global(p) { max-width: 40rem; font-size: 1.15rem; }
+</style>

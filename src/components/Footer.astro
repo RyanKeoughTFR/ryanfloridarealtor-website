@@ -1,0 +1,48 @@
+---
+import BrokerageContact from './BrokerageContact.astro';
+import EHO from './EHO.astro';
+import { brokerage, disclaimers, fairHousingStatement, site } from '../data/site';
+import { areas } from '../data/areas';
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <div class="container grid grid-3">
+    <div>
+      <p class="eyebrow">Contact</p>
+      <BrokerageContact />
+    </div>
+    <div>
+      <p class="eyebrow">Areas served</p>
+      <p>{site.serviceArea}</p>
+      <ul>
+        {areas.map((a) => <li><a href={`/areas/${a.slug}/`}>{a.name}</a></li>)}
+      </ul>
+    </div>
+    <div>
+      <p class="eyebrow">{brokerage.licensedName}</p>
+      <p class="tagline">{brokerage.tagline}</p>
+      <ul>
+        <li><a href="/fair-housing/">Fair Housing</a></li>
+        <li><a href="/privacy/">Privacy Policy</a></li>
+        <li><a href="/terms/">Terms of Use</a></li>
+        <li><a href="/accessibility/">Accessibility</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="container legal">
+    <div class="eho"><EHO /><span>Equal Housing Opportunity</span></div>
+    <p class="small">{fairHousingStatement}</p>
+    <p class="small">{disclaimers.join(' ')} Ryan Keough is a licensed real estate broker associate with {brokerage.licensedName}.</p>
+    <p class="small">© {year} Ryan Keough · {brokerage.licensedName}</p>
+  </div>
+</footer>
+<style>
+  .site-footer { background: #111; color: #cfcfcf; padding: 4rem 0 2rem; font-size: .95rem; }
+  .site-footer a { color: #fff; }
+  .site-footer ul { list-style: none; padding: 0; margin: 0; }
+  .site-footer li { margin: .3rem 0; }
+  .site-footer .eyebrow { color: #ff4fa3; }
+  .tagline { font-style: italic; }
+  .legal { border-top: 1px solid #333; margin-top: 3rem; padding-top: 2rem; }
+  .eho { display: flex; align-items: center; gap: .75rem; color: #fff; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; font-size: .8rem; }
+</style>

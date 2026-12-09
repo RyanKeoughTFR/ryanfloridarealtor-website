@@ -1,0 +1,52 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import LeadForm from '../components/LeadForm.astro';
+import Quote from '../components/Quote.astro';
+import BrokerageContact from '../components/BrokerageContact.astro';
+import { testimonials } from '../data/testimonials';
+const dominick = testimonials.find((t) => t.name === 'Dominick')!;
+const dorian = testimonials.find((t) => t.name === 'Dorian')!;
+---
+<Base
+  title="Buy a Home in South Florida"
+  description="Buy a home in Broward, Palm Beach or Miami-Dade with Ryan Keough of True Floridian Realty: guidance on smart financial decisions, negotiation and inspections."
+>
+  <Hero short eyebrow="Buying" title="Buy a home as a smart financial move.">
+    <p>I help you see the bigger picture: price, condition, insurance, association costs and long-term value.</p>
+    <div class="btn-row"><a class="btn" href="#start">Talk with Ryan</a></div>
+  </Hero>
+
+  <section class="section">
+    <div class="container grid grid-2">
+      <div class="prose">
+        <p class="eyebrow">How I help buyers</p>
+        <h2>Informed decisions, start to finish</h2>
+        <ul>
+          <li><strong>Looking past the finishes.</strong> With a design and renovation background, I can point out which issues are cosmetic and which may be costly.</li>
+          <li><strong>Florida homeownership costs.</strong> We'll look at insurance factors such as roof age, impact windows and wind mitigation, and at condo or HOA finances and reserves.</li>
+          <li><strong>Negotiation.</strong> I advocate for you on price and on credits for items found during inspection.</li>
+          <li><strong>First-time buyers.</strong> I explain each step in plain language, as much detail as you want.</li>
+        </ul>
+        <p class="small muted">General information, not legal, financial or insurance advice. Talk with your lender, insurer and attorney about your situation.</p>
+      </div>
+      <div class="stack">
+        <Quote t={dominick} />
+        <Quote t={dorian} full />
+      </div>
+    </div>
+  </section>
+
+  <section class="section gray" id="start">
+    <div class="container grid grid-2">
+      <div>
+        <p class="eyebrow">Next step</p>
+        <h2>Tell me what you're looking for.</h2>
+        <p>Share where and what you want to buy and I'll be in touch.</p>
+        <BrokerageContact />
+      </div>
+      <LeadForm type="buyer" heading="Start your home search" submitLabel="Send" />
+    </div>
+  </section>
+</Base>
+<style>.stack { display: grid; gap: 1.5rem; align-content: start; }</style>

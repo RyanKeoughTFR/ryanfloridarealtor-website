@@ -1,0 +1,62 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import LeadForm from '../components/LeadForm.astro';
+import Quote from '../components/Quote.astro';
+import BrokerageContact from '../components/BrokerageContact.astro';
+import { testimonials } from '../data/testimonials';
+const roy = testimonials.find((t) => t.name === 'Roy')!;
+const photos = testimonials.find((t) => t.name.startsWith('Ama'))!;
+---
+<Base
+  title="Sell Your Home in Broward or Palm Beach County"
+  description="Ryan Keough's seller process: an in-person tour, pricing from comparable homes, design-led prep advice, professional marketing and hands-on management to closing."
+>
+  <Hero short eyebrow="Selling" title="A clear plan for a quick, profitable sale.">
+    <p>Every home is different, so I start by seeing yours in person. Then you get a plan built around what will actually pay off.</p>
+    <div class="btn-row"><a class="btn" href="#consultation">Request a consultation</a></div>
+  </Hero>
+
+  <section class="section">
+    <div class="container grid grid-2">
+      <div>
+        <p class="eyebrow">How it works</p>
+        <h2>My seller process</h2>
+        <ol class="steps">
+          <li><h3>A first conversation</h3><p>Tell me about your home and your timing. No pressure, just a plan to come see it.</p></li>
+          <li><h3>An in-person tour</h3><p>I see the home's condition firsthand before giving any price or prep advice.</p></li>
+          <li><h3>Pricing</h3><p>I compare your home with sold and active homes nearby, so the price is grounded in the market.</p></li>
+          <li><h3>Home prep</h3><p>Updates, cleaning, painting and staging that give you a return on your investment, and honest advice on what to skip. I can suggest vendors such as painters; you choose who you hire.</p></li>
+          <li><h3>Marketing</h3><p>Professional photography, video when it fits the home, and open houses.</p></li>
+          <li><h3>Contract to close</h3><p>I manage the details and keep you updated, with a clear next step at every stage.</p></li>
+        </ol>
+      </div>
+      <div class="stack">
+        <Quote t={roy} full />
+        <Quote t={photos} />
+      </div>
+    </div>
+  </section>
+
+  <section class="section gray">
+    <div class="container prose">
+      <p class="eyebrow">Florida-specific</p>
+      <h2>Details that matter to South Florida buyers</h2>
+      <p>Buyers and their lenders and insurers often look closely at roof age, impact windows and wind mitigation, since these affect insurance and financing. For condos, buyers weigh the association's finances, reserves and insurance. I'll help you gather the right documents early so these questions don't slow your sale.</p>
+      <p class="small muted">General information, not appraisal, legal or financial advice. Confirm your situation with the appropriate professional.</p>
+    </div>
+  </section>
+
+  <section class="section" id="consultation">
+    <div class="container grid grid-2">
+      <div>
+        <p class="eyebrow">Next step</p>
+        <h2>When is a good time for me to come by and see the place?</h2>
+        <p>Share a few details and I'll reach out to set up a time.</p>
+        <BrokerageContact />
+      </div>
+      <LeadForm type="seller" heading="Request a seller consultation" submitLabel="Request consultation" />
+    </div>
+  </section>
+</Base>
+<style>.stack { display: grid; gap: 1.5rem; align-content: start; }</style>

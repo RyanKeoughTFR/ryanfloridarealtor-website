@@ -1,0 +1,25 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import Quote from '../components/Quote.astro';
+import { testimonials } from '../data/testimonials';
+const reviewSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: 'Client reviews of Ryan Keough',
+  itemListElement: testimonials.map((t, i) => ({ '@type': 'ListItem', position: i + 1, name: t.name })),
+};
+---
+<Base
+  title="Client Reviews"
+  description="Reviews from sellers and buyers who worked with Ryan Keough, Broker Associate with True Floridian Realty, in South Florida."
+  schema={[reviewSchema]}
+>
+  <Hero short eyebrow="Reviews" title="What clients say about working with Ryan." />
+  <section class="section gray">
+    <div class="container grid grid-2">
+      {testimonials.map((t) => <Quote t={t} full />)}
+    </div>
+    <p class="container small muted" style="margin-top:2rem">Reviews are shared with each client's permission, quoted word for word, and identified by first name only.</p>
+  </section>
+</Base>

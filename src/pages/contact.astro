@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import LeadForm from '../components/LeadForm.astro';
+import BrokerageContact from '../components/BrokerageContact.astro';
+---
+<Base title="Contact Ryan Keough" description="Contact Ryan Keough, Broker Associate with True Floridian Realty, about selling or buying a home in Broward, Palm Beach or Miami-Dade.">
+  <Hero short eyebrow="Contact" title="I'd love to help. What's on your mind?" />
+  <section class="section">
+    <div class="container grid grid-2">
+      <div>
+        <h2>Reach Ryan directly</h2>
+        <BrokerageContact />
+      </div>
+      <LeadForm type="contact" heading="Send a message" />
+    </div>
+  </section>
+</Base>

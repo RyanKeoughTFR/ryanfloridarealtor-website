@@ -1,0 +1,118 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import LeadForm from '../components/LeadForm.astro';
+import Quote from '../components/Quote.astro';
+import BrokerageContact from '../components/BrokerageContact.astro';
+import { testimonials } from '../data/testimonials';
+import { areas } from '../data/areas';
+import { brokerage } from '../data/site';
+const featured = testimonials.filter((t) => t.short).slice(0, 3);
+---
+<Base
+  title="South Florida Real Estate Agent for Sellers | Ryan Keough"
+  description="Ryan Keough, Broker Associate with True Floridian Realty, helps homeowners in Broward and Palm Beach counties prepare, price and sell with a designer's eye."
+>
+  <Hero eyebrow="Broward · Palm Beach · Miami-Dade" title="Sell smarter with a designer's eye on your side.">
+    <p>I tour your home first, then show you which simple, affordable updates will pay off, so you can sell with a clear plan.</p>
+    <div class="btn-row">
+      <a class="btn" href="/sell/#consultation">I'm selling</a>
+      <a class="btn ghost" href="/buy/">I'm buying</a>
+    </div>
+  </Hero>
+
+  <section class="section">
+    <div class="container grid grid-2" style="align-items:center">
+      <div>
+        <p class="eyebrow">Meet Ryan</p>
+        <h2>Agent, investor, landlord and design professional.</h2>
+        <p>
+          I've been in real estate since 2012 and a licensed broker since 2018, with over $50 million in closed
+          transactions.<sup><a href="#note-1">1</a></sup> Before that I studied interior design, and I've since run my own
+          home staging business, renovated investment properties and owned rentals.
+        </p>
+        <p>
+          That mix means I look at your home the way buyers will, and the way an investor would. The best real estate
+          decisions are informed decisions, and my job is to educate, guide and empower you to make them.
+        </p>
+        <a class="btn outline" href="/about/">Get to know Ryan</a>
+      </div>
+      <div class="portrait" role="img" aria-label="Photo of Ryan Keough coming soon"></div>
+    </div>
+  </section>
+
+  <section class="section gray">
+    <div class="container">
+      <p class="eyebrow center">Why work with Ryan</p>
+      <h2 class="center">Three things you get with every listing</h2>
+      <div class="grid grid-3" style="margin-top:2.5rem">
+        <div class="card">
+          <h3>A designer's eye</h3>
+          <p>Specific advice on paint, cleaning, small updates and staging, focused on what will give you a return.</p>
+        </div>
+        <div class="card">
+          <h3>An investor's view of value</h3>
+          <p>Pricing grounded in comparable sold and active homes, plus honest advice on what not to spend money on.</p>
+        </div>
+        <div class="card">
+          <h3>Hands-on, start to finish</h3>
+          <p>Professional photos, open houses and close contract management, with one clear next step at every stage.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <p class="eyebrow center">Client reviews</p>
+      <h2 class="center">In their words</h2>
+      <div class="grid grid-3" style="margin-top:2.5rem">
+        {featured.map((t) => <Quote t={t} />)}
+      </div>
+      <p class="center" style="margin-top:2rem"><a class="btn outline" href="/reviews/">Read all reviews</a></p>
+    </div>
+  </section>
+
+  <section class="section dark">
+    <div class="container">
+      <p class="eyebrow">Areas served</p>
+      <h2>Broward, Palm Beach and parts of Miami-Dade</h2>
+      <div class="grid grid-3 area-tiles">
+        {areas.map((a) => (
+          <a class="tile" href={`/areas/${a.slug}/`}>
+            <span class="small">{a.county}</span>
+            <strong>{a.name}</strong>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section gray" id="consultation">
+    <div class="container grid grid-2">
+      <div>
+        <p class="eyebrow">Free guides</p>
+        <h2>Let's talk before you spend.</h2>
+        <p>
+          Not every renovation adds value. My free Renovations Guide covers updates that can hurt value and smarter
+          alternatives. My Amendment 3 guide explains the homestead exemption change for Florida homeowners.
+        </p>
+        <a class="btn outline" href="/guides/">Get the guides</a>
+        <div style="margin-top:2.5rem"><BrokerageContact /></div>
+      </div>
+      <LeadForm type="seller" heading="Request a seller consultation" submitLabel="Request consultation" />
+    </div>
+  </section>
+
+  <section class="container small muted" style="padding:1.5rem 1.25rem">
+    <p id="note-1">1. Career sales volume and years of experience per Ryan Keough's transaction records and Florida license history, as of December 2026. {brokerage.licensedName}.</p>
+  </section>
+</Base>
+<style>
+  .portrait { aspect-ratio: 4/5; background: linear-gradient(160deg, var(--gray), #cfd0d2); border-bottom: 4px solid var(--pink); }
+  .area-tiles { margin-top: 2rem; }
+  .tile { display: flex; flex-direction: column; justify-content: flex-end; min-height: 160px; padding: 1.5rem; background: linear-gradient(160deg, #2a2a2a, #3b2a33); color: #fff; text-decoration: none; border-bottom: 3px solid var(--pink); }
+  .tile strong { font-size: 1.5rem; font-weight: 300; letter-spacing: .05em; }
+  .tile:hover { color: #fff; background: #3b2a33; }
+  sup a { text-decoration: none; }
+</style>

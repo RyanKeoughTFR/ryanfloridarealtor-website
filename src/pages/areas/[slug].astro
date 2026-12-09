@@ -1,0 +1,58 @@
+---
+import Base from '../../layouts/Base.astro';
+import Hero from '../../components/Hero.astro';
+import LeadForm from '../../components/LeadForm.astro';
+import BrokerageContact from '../../components/BrokerageContact.astro';
+import { areas, type Area } from '../../data/areas';
+
+export function getStaticPaths() {
+  return areas.map((area) => ({ params: { slug: area.slug }, props: { area } }));
+}
+const { area } = Astro.props as { area: Area };
+const placeSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  name: `${area.name}, FL real estate`,
+  about: { '@type': 'City', name: `${area.name}, Florida`, containedInPlace: { '@type': 'AdministrativeArea', name: `${area.county}, FL` } },
+};
+---
+<Base
+  title={`${area.name}, FL Homes: Selling and Buying Guide`}
+  description={`Thinking of selling or buying in ${area.name}, ${area.county}? Housing types, parks, local resources and how Ryan Keough of True Floridian Realty can help.`}
+  schema={[placeSchema]}
+>
+  <Hero short eyebrow={area.county} title={`Selling or buying in ${area.name}`}>
+    <p>{area.intro}</p>
+  </Hero>
+
+  <section class="section">
+    <div class="container grid grid-2">
+      <div class="prose">
+        <h2>Housing in {area.name}</h2>
+        <p>{area.housing}</p>
+        {area.ryanNote && <p>{area.ryanNote}</p>}
+
+        <h2>Parks and places</h2>
+        <ul>
+          {area.amenities.map((x) => <li><strong>{x.name}:</strong> {x.detail}</li>)}
+        </ul>
+
+        <h2>Local resources</h2>
+        <ul>
+          {area.links.map((l) => <li><a href={l.href} rel="noopener" target="_blank">{l.label}</a></li>)}
+        </ul>
+        <p class="small muted">For school information, check the district's own website. Details about parks and amenities can change; confirm with the city before relying on them.</p>
+
+        <h2>Selling in {area.name}</h2>
+        <p>Every home is different. I'll tour yours, compare it with recently sold and active homes nearby, and show you which simple updates are worth making before you list.</p>
+        <p class="small muted">Sources:
+          {area.sources.map((s, i) => <>{i > 0 && ' · '}<a href={s.href} rel="noopener" target="_blank">{s.label}</a></>)}
+        </p>
+      </div>
+      <div>
+        <LeadForm type="seller" area={area.name} heading={`Talk about selling in ${area.name}`} submitLabel="Request consultation" />
+        <div style="margin-top:2rem"><BrokerageContact compact /></div>
+      </div>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro';
+import BrokerageContact from '../components/BrokerageContact.astro';
+import { brokerage, disclaimers } from '../data/site';
+---
+<Base title="Terms of Use" description="Terms of use for the website of Ryan Keough, Broker Associate, True Floridian Realty.">
+  <section class="section">
+    <div class="container prose">
+      <h1>Terms of Use</h1>
+      <p class="small muted">Last updated: December 2026. Draft pending review.</p>
+      <p>This website is provided by Ryan Keough, a licensed real estate broker associate with {brokerage.licensedName}, for general information about real estate services in South Florida.</p>
+      <p>{disclaimers.join(' ')} Content on this site does not create an agency relationship. Market conditions, laws and programs change; confirm details before relying on them.</p>
+      <p>Links to other websites are provided for convenience. We are not responsible for their content.</p>
+      <p>All content on this site is owned by Ryan Keough unless otherwise noted and may not be copied without permission.</p>
+      <BrokerageContact compact />
+    </div>
+  </section>
+</Base>

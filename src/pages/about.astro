@@ -1,0 +1,43 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import BrokerageContact from '../components/BrokerageContact.astro';
+import { brokerage } from '../data/site';
+---
+<Base
+  title="About Ryan Keough, Broker Associate"
+  description="Ryan Keough is a Broker Associate with True Floridian Realty, in real estate since 2012, with an interior design degree and a background in staging, renovation and rentals."
+>
+  <Hero short eyebrow="About" title="Real estate is more than a transaction." />
+  <section class="section">
+    <div class="container grid grid-2">
+      <div class="prose">
+        <p>Real estate is about making smart decisions, creating opportunities, and helping people make the most of one of their biggest investments. As a Broker Associate with {brokerage.licensedName} and over $50 million in closed real estate transactions,<sup><a href="#note-1">1</a></sup> I bring a well-rounded perspective and hands-on experience to every client relationship.</p>
+        <p>My background goes beyond traditional sales. I've purchased and renovated investment properties, owned rental properties, earned a degree in interior design and operated my own home staging business. I understand real estate as an agent, investor, landlord and design professional.</p>
+        <p>I got into real estate almost by accident. I was studying interior design and apartment hunting when the broker showing me places suggested I get my license. It was a natural fit, and that design eye still shapes how I help sellers prepare and present their homes.</p>
+        <p>I believe the best real estate decisions are informed decisions. My approach is centered on educating, guiding, and empowering clients so they can make choices that align with their goals, whether buying, selling, or investing. My goal is to make the process as seamless and rewarding as possible while building relationships that last well beyond the closing table.</p>
+        <p>Outside of work you'll find me traveling, at the gym, listening to music, or out with my dog Suki, a Husky and Lab mix.</p>
+
+        <h2>Credentials</h2>
+        <ul>
+          <li>In real estate since 2012; licensed broker since 2018</li>
+          <li>Luxury Homes Certification, Residential Real Estate Council</li>
+          <li>Interior design degree, with an award-winning project</li>
+          <li>Former owner of a home staging business</li>
+        </ul>
+
+        <h2>{brokerage.licensedName}</h2>
+        <p><em>{brokerage.tagline}</em></p>
+        <p>Our mission: “{brokerage.mission}”</p>
+        <p>I work directly with each of my clients, with the shared knowledge of an entire collaborative brokerage behind me.</p>
+        <p class="small muted" id="note-1">1. Career sales volume per Ryan Keough's transaction records, as of December 2026.</p>
+      </div>
+      <div>
+        <div class="portrait" role="img" aria-label="Photo of Ryan Keough coming soon"></div>
+        <div style="margin-top:2rem"><BrokerageContact /></div>
+        <p style="margin-top:1.5rem"><a class="btn" href="/contact/">Contact Ryan</a></p>
+      </div>
+    </div>
+  </section>
+</Base>
+<style>.portrait { aspect-ratio: 4/5; background: linear-gradient(160deg, var(--gray), #cfd0d2); border-bottom: 4px solid var(--pink); }</style>
