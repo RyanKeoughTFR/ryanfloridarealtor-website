@@ -1,9 +1,11 @@
 ---
-// TODO(Ryan): replace the gradient with a real photo at /public/images/hero.jpg (yours, licensed).
-interface Props { eyebrow?: string; title: string; image?: string; short?: boolean }
-const { eyebrow, title, image, short = false } = Astro.props;
+import { getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+interface Props { eyebrow?: string; title: string; image?: ImageMetadata; position?: string; short?: boolean }
+const { eyebrow, title, image, position = 'center', short = false } = Astro.props;
+const bg = image ? await getImage({ src: image, width: 1920, format: 'webp', quality: 72 }) : null;
 ---
-<section class:list={['hero', { short }]} style={image ? `--hero-img:url(${image})` : undefined}>
+<section class:list={['hero', { short }]} style={bg ? `--hero-img:url(${bg.src});background-position:${position}` : undefined}>
   <div class="container hero-inner">
     {eyebrow && <p class="eyebrow">{eyebrow}</p>}
     <h1>{title}</h1>

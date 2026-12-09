@@ -3,6 +3,8 @@ import Base from '../layouts/Base.astro';
 import Hero from '../components/Hero.astro';
 import BrokerageContact from '../components/BrokerageContact.astro';
 import { brokerage } from '../data/site';
+import { Image } from 'astro:assets';
+import ryanImg from '../assets/photos/ryan-navy-suit-standing.jpg';
 ---
 <Base
   title="About Ryan Keough, Broker Associate"
@@ -33,11 +35,11 @@ import { brokerage } from '../data/site';
         <p class="small muted" id="note-1">1. Career sales volume per Ryan Keough's transaction records, as of December 2026.</p>
       </div>
       <div>
-        <div class="portrait" role="img" aria-label="Photo of Ryan Keough coming soon"></div>
+        <Image class="portrait" src={ryanImg} alt="Ryan Keough, Broker Associate, True Floridian Realty" width={720} loading="eager" />
         <div style="margin-top:2rem"><BrokerageContact /></div>
         <p style="margin-top:1.5rem"><a class="btn" href="/contact/">Contact Ryan</a></p>
       </div>
     </div>
   </section>
 </Base>
-<style>.portrait { aspect-ratio: 4/5; background: linear-gradient(160deg, var(--gray), #cfd0d2); border-bottom: 4px solid var(--pink); }</style>
+<style>.portrait { width: 100%; aspect-ratio: 4/5; object-fit: cover; object-position: center 20%; border-bottom: 4px solid var(--pink); }</style>

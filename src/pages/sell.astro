@@ -5,6 +5,7 @@ import LeadForm from '../components/LeadForm.astro';
 import Quote from '../components/Quote.astro';
 import BrokerageContact from '../components/BrokerageContact.astro';
 import { testimonials } from '../data/testimonials';
+import facade from '../assets/photos/entry-facade.jpg';
 const roy = testimonials.find((t) => t.name === 'Roy')!;
 const photos = testimonials.find((t) => t.name.startsWith('Ama'))!;
 ---
@@ -12,7 +13,7 @@ const photos = testimonials.find((t) => t.name.startsWith('Ama'))!;
   title="Sell Your Home in Broward or Palm Beach County"
   description="Ryan Keough's seller process: an in-person tour, pricing from comparable homes, design-led prep advice, professional marketing and hands-on management to closing."
 >
-  <Hero short eyebrow="Selling" title="A clear plan for a quick, profitable sale.">
+  <Hero short image={facade} position="center 70%" eyebrow="Selling" title="A clear plan for a quick, profitable sale.">
     <p>Every home is different, so I start by seeing yours in person. Then you get a plan built around what will actually pay off.</p>
     <div class="btn-row"><a class="btn" href="#consultation">Request a consultation</a></div>
   </Hero>

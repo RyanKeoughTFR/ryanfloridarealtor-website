@@ -1,5 +1,7 @@
 ---
 import { agent, brokerage } from '../data/site';
+import { Image } from 'astro:assets';
+import tfrLogo from '../assets/tfr-logo.png';
 const nav = [
   { href: '/sell/', label: 'Sell' },
   { href: '/buy/', label: 'Buy' },
@@ -25,6 +27,7 @@ const path = Astro.url.pathname;
       <span class="brand-name">{agent.name}</span>
       <span class="brand-sub">{agent.title} · {brokerage.licensedName}</span>
     </a>
+    <a href={brokerage.website} class="tfr" rel="noopener" target="_blank"><Image src={tfrLogo} alt={`${brokerage.licensedName} logo`} width={56} height={56} loading="eager" /></a>
     <details class="menu">
       <summary aria-label="Menu">Menu</summary>
       <nav aria-label="Main">
@@ -45,6 +48,8 @@ const path = Astro.url.pathname;
   .topbar-inner { display: flex; justify-content: space-between; gap: 1rem; padding: .4rem 1.25rem; }
   .brokerage-inline { display: none; }
   .bar { display: flex; align-items: center; justify-content: space-between; padding-top: .9rem; padding-bottom: .9rem; }
+  .tfr { margin-left: 1rem; margin-right: auto; display: block; }
+  .tfr img { width: 48px; height: 48px; }
   .brand { text-decoration: none; color: var(--ink-strong); display: flex; flex-direction: column; }
   .brand-name { font-size: 1.45rem; letter-spacing: .14em; text-transform: uppercase; font-weight: 300; }
   .brand-sub { font-size: .72rem; letter-spacing: .16em; text-transform: uppercase; color: var(--pink-dark); font-weight: 700; }

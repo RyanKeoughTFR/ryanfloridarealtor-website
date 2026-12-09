@@ -7,13 +7,16 @@ import BrokerageContact from '../components/BrokerageContact.astro';
 import { testimonials } from '../data/testimonials';
 import { areas } from '../data/areas';
 import { brokerage } from '../data/site';
+import { Image } from 'astro:assets';
+import heroImg from '../assets/photos/hero-pool-backyard.jpg';
+import ryanImg from '../assets/photos/ryan-intracoastal.jpg';
 const featured = testimonials.filter((t) => t.short).slice(0, 3);
 ---
 <Base
   title="South Florida Real Estate Agent for Sellers | Ryan Keough"
   description="Ryan Keough, Broker Associate with True Floridian Realty, helps homeowners in Broward and Palm Beach counties prepare, price and sell with a designer's eye."
 >
-  <Hero eyebrow="Broward · Palm Beach · Miami-Dade" title="Sell smarter with a designer's eye on your side.">
+  <Hero image={heroImg} eyebrow="Broward · Palm Beach · Miami-Dade" title="Sell smarter with a designer's eye on your side.">
     <p>I tour your home first, then show you which simple, affordable updates will pay off, so you can sell with a clear plan.</p>
     <div class="btn-row">
       <a class="btn" href="/sell/#consultation">I'm selling</a>
@@ -37,7 +40,7 @@ const featured = testimonials.filter((t) => t.short).slice(0, 3);
         </p>
         <a class="btn outline" href="/about/">Get to know Ryan</a>
       </div>
-      <div class="portrait" role="img" aria-label="Photo of Ryan Keough coming soon"></div>
+      <Image class="portrait" src={ryanImg} alt="Ryan Keough on a rooftop overlooking the Intracoastal Waterway" width={720} loading="lazy" />
     </div>
   </section>
 
@@ -109,7 +112,7 @@ const featured = testimonials.filter((t) => t.short).slice(0, 3);
   </section>
 </Base>
 <style>
-  .portrait { aspect-ratio: 4/5; background: linear-gradient(160deg, var(--gray), #cfd0d2); border-bottom: 4px solid var(--pink); }
+  .portrait { width: 100%; aspect-ratio: 4/5; object-fit: cover; object-position: center 30%; border-bottom: 4px solid var(--pink); }
   .area-tiles { margin-top: 2rem; }
   .tile { display: flex; flex-direction: column; justify-content: flex-end; min-height: 160px; padding: 1.5rem; background: linear-gradient(160deg, #2a2a2a, #3b2a33); color: #fff; text-decoration: none; border-bottom: 3px solid var(--pink); }
   .tile strong { font-size: 1.5rem; font-weight: 300; letter-spacing: .05em; }
