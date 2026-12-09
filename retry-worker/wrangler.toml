@@ -9,4 +9,4 @@ crons = ["*/15 * * * *"]
 [[d1_databases]]
 binding = "DB"
 database_name = "website-leads"
-database_id = "REPLACE_WITH_D1_DATABASE_ID"
+database_id = "26496d6b-c1be-47b1-983e-873e0f32c7f6"
